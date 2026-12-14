@@ -1,48 +1,56 @@
 # Fort Alimentos
 
-Site institucional e catálogo de produtos da Fort Alimentos.
+Catálogo online da Fort Alimentos, distribuidora de frios, laticínios, bebidas, congelados e condimentos. Os clientes são empresas: elas se cadastram pelo CNPJ, montam o pedido no carrinho e enviam pelo WhatsApp da loja. No ar em [fort-alimentos-local-att.vercel.app](https://fort-alimentos-local-att.vercel.app).
 
-O projeto reúne os produtos da loja em uma página organizada por categorias, com página individual para cada item, carrinho de compras e finalização do pedido pelo WhatsApp.
+Projeto feito pela PachBann para um cliente.
 
 ## Funcionalidades
 
-- Catálogo de produtos por categorias
-- Busca por nome e descrição
-- Filtros de promoção, lançamento e disponibilidade
-- Página individual para cada produto
-- Carrinho de compras com persistência local
-- Pedido enviado pelo WhatsApp
-- Painel administrativo em `/admin`
-- Login administrativo com Supabase Auth
-- Cadastro, edição e remoção de produtos
-- Upload de imagens pelo painel
-- Relatórios de visitas, buscas e cliques
-- Exportação de relatórios em Excel
-- Layout adaptado para celular e computador
+Loja:
+
+- Catálogo por categorias, com busca e filtros de promoção, lançamento e disponibilidade
+- Página própria para cada produto
+- Cadastro de empresa com validação de CNPJ e login da área do cliente
+- Carrinho salvo no navegador
+- Fechamento do pedido pelo WhatsApp, com itens, quantidades e forma de pagamento já escritos na mensagem
+
+Painel em `/admin`:
+
+- Cadastro, edição e remoção de produtos, com upload de imagens
+- Gestão das empresas clientes e dos vendedores responsáveis por cada uma
+- Relatório de visitas, buscas e cliques, com exportação para Excel
+
+O site não processa pagamento. A venda é fechada pelo WhatsApp.
 
 ## Stack
 
-- Vite
-- React
-- TypeScript
-- Tailwind CSS
-- Supabase
-- React Query
-- Recharts
-- ExcelJS
+React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Query, Supabase (Postgres, Auth e Storage), Recharts e ExcelJS. Testes com Vitest.
 
-## Observações
+## Rodando localmente
 
-O site não processa pagamento diretamente.  
-A finalização do pedido acontece pelo WhatsApp da loja, com os itens e quantidades escolhidas pelo cliente.
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-O painel administrativo depende das configurações do Supabase e das variáveis de ambiente definidas na Vercel.
+| Variável | Valor |
+| --- | --- |
+| `VITE_SUPABASE_URL` | URL do projeto no Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | chave pública (anon) |
+| `VITE_SUPABASE_PROJECT_ID` | id do projeto |
+| `VITE_FORT_WHATSAPP` | número que recebe os pedidos, só dígitos com DDI |
 
-As configurações sensíveis ficam fora do repositório.  
-Use `.env.example` apenas como referência para criar as variáveis necessárias no ambiente de deploy.
+As migrations do banco estão em `supabase/migrations`.
+
+## Testes
+
+```bash
+npm test
+```
+
+Cobrem a validação de CNPJ, a montagem da mensagem do pedido e as regras de upload de imagem.
 
 ## Deploy
 
-Projeto preparado para publicação na Vercel.
-
-O arquivo `vercel.json` mantém as rotas internas do React funcionando em produção, incluindo `/admin` e `/produto/:id`.
+Na Vercel. O `vercel.json` mantém funcionando as rotas internas do React, como `/admin` e `/produto/:id`, quando acessadas direto.
